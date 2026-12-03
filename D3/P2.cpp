@@ -41,9 +41,11 @@ int main() {
             //tree2 = x+dx, y+dy                            stepvector 1 < dx,  dy>
             //tree3 = x+dx+dy, y+dy-dx                      stepvector 2 < dy, -dx>
             //tree4 = x+dx+dy-dx, y+dy-dx-dy => x+dy, y-dx  stepvector 3 <-dx, -dy>
-            if (trees_set.contains({tree2.first+dy, tree2.second-dx}) && trees_set.contains({tree1.first+dy, tree1.second-dx})) numSq++;
+            auto tree3 = std::make_pair(tree2.first + dy, tree2.second - dx);
+            auto tree4 = std::make_pair(tree1.first + dy, tree1.second - dx);
+            if (tree1 < tree4 && trees_set.contains(tree3) && trees_set.contains(tree4)) numSq++;
         }
     }
-    std::cout << numSq/2 << std::endl;
+    std::cout << numSq << std::endl;
     return 1;
 }
