@@ -36,8 +36,9 @@ int main() {
     }
 
     for (size_t chunk_size = 1; chunk_size <= line.size(); ++chunk_size) {
-        auto chunks = line | std::views::chunk(chunk_size) | std::ranges::to<std::vector<std::string>>();
-        bool all_match = std::ranges::all_of(chunks | std::views::drop(1), [&](std::string_view s){return matches_pattern(chunks[0], s);});
+        auto chunks = line | std::views::chunk(chunk_size) | std::views::transform([](auto&& r) { return std::string_view(r); });
+        std::string pattern{chunks[0]};
+        bool all_match = std::ranges::all_of(chunks | std::views::drop(1), [&](std::string_view s){return matches_pattern(pattern, s);});
         if (all_match) {
             sum += chunk_size;
             break;
