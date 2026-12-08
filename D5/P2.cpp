@@ -47,7 +47,7 @@ int operate(int val, std::string_view s) {
     }
 }
 
-void dfs(int val, std::unordered_set<int>& visited, std::vector<std::string_view>& commands) {
+void explore(int val, std::unordered_set<int>& visited, std::vector<std::string_view>& commands) {
     if (val > 9999) return;
 
     if (visited.contains(val)) return;
@@ -56,7 +56,7 @@ void dfs(int val, std::unordered_set<int>& visited, std::vector<std::string_view
     total += val;
 
     for (auto c : commands) {
-        dfs(operate(val, c), visited, commands);
+        explore(operate(val, c), visited, commands);
     }
 }
 
@@ -84,7 +84,7 @@ int main() {
 
     std::unordered_set<int> visited;
     int val = 0;
-    dfs(val, visited, sv_v);
+    explore(val, visited, sv_v);
 
     std::cout << total << std::endl;
     return 0;
